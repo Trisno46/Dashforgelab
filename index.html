@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Form Kebutuhan Excel · Dashforgelab</title>
-<meta name="description" content="Isi form singkat ini supaya Excel custom Anda sesuai kebutuhan.">
+<title>Form Kebutuhan Excel &amp; Google Sheets · Dashforgelab</title>
+<meta name="description" content="Isi form singkat ini supaya Excel atau Google Sheets custom Anda sesuai kebutuhan.">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--g:#0d3b26;--g2:#1a8f55;--m:#5fe39a;--y:#f5c542;--bd:#d5e2da;--tx:#12261b;--mut:#5b6f63}
@@ -52,7 +52,7 @@ button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:15px 18p
 <body>
 <header><div class="wrap">
   <div class="brand"><i></i>Dashforgelab</div>
-  <h1>Form Kebutuhan <span>Excel Custom</span></h1>
+  <h1>Form Kebutuhan <span>Excel &amp; Google Sheets</span></h1>
   <p>Isi singkat saja, sekitar 3 menit. Yang tidak tahu boleh dikosongkan.</p>
 </div></header>
 
@@ -69,8 +69,8 @@ button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:15px 18p
 <section data-s="Tentang Usaha">
   <h2>TENTANG USAHA</h2>
   <div class="q"><label class="t" for="usaha">Nama / bidang usaha</label><input type="text" id="usaha" name="Nama / bidang usaha" placeholder="contoh: Toko bangunan, katering, bengkel"></div>
-  <div class="q"><label class="t">Excel ini untuk apa? <span class="req">*</span></label><div class="h">Boleh pilih lebih dari satu.</div>
-    <div class="chips" data-name="Excel untuk" data-req>
+  <div class="q"><label class="t">File ini untuk apa? <span class="req">*</span></label><div class="h">Boleh pilih lebih dari satu.</div>
+    <div class="chips" data-name="File untuk" data-req>
       <label><input type="checkbox" value="Invoice / kwitansi"><span>Invoice / kwitansi</span></label>
       <label><input type="checkbox" value="Stok barang"><span>Stok barang</span></label>
       <label><input type="checkbox" value="Laporan penjualan"><span>Laporan penjualan</span></label>
@@ -80,8 +80,12 @@ button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:15px 18p
       <label><input type="checkbox" value="Biaya proyek"><span>Biaya proyek</span></label>
       <label><input type="checkbox" value="Pajak"><span>Pajak</span></label>
       <label><input type="checkbox" value="Dashboard / KPI"><span>Dashboard / KPI</span></label>
+      <label><input type="checkbox" value="Jadwal / booking"><span>Jadwal / booking</span></label>
+      <label><input type="checkbox" value="Data klien / pelanggan"><span>Data klien / pelanggan</span></label>
+      <label><input type="checkbox" value="Manajemen order / proyek"><span>Manajemen order / proyek</span></label>
       <label><input type="checkbox" value="Lainnya"><span>Lainnya</span></label>
     </div></div>
+  <div class="q"><label class="t" for="lain">Kalau lainnya, sebutkan</label><input type="text" id="lain" name="Kebutuhan lainnya" placeholder="contoh: sistem manajemen studio foto"></div>
   <div class="q"><label class="t" for="masalah">Apa yang ingin dipermudah?</label><div class="h">Ceritakan masalah yang sekarang dialami.</div><textarea id="masalah" name="Yang ingin dipermudah" placeholder="contoh: rekap penjualan tiap bulan masih dihitung manual"></textarea></div>
 </section>
 
@@ -179,7 +183,7 @@ button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:15px 18p
 var WA_NUMBER = "6281927108620";
 var BRAND = "Dashforgelab";
 
-var f = document.getElementById('f'), KEY = 'dfl_brief_v1', pdfFile = null, pdfUrl = null;
+var f = document.getElementById('f'), KEY = 'dfl_brief_v2', pdfFile = null, pdfUrl = null;
 
 function collect() {
   var out = [];
@@ -256,7 +260,7 @@ function makePdf(data) {
   var now = new Date(), tgl = now.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
   doc.setFillColor(13, 59, 38); doc.rect(0, 0, W, 30, 'F');
   doc.setTextColor(255); doc.setFont('helvetica', 'bold'); doc.setFontSize(17);
-  doc.text('Brief Kebutuhan Excel Custom', M, 14);
+  doc.text('Brief Kebutuhan Excel / Google Sheets', M, 14);
   doc.setFont('helvetica', 'normal'); doc.setFontSize(10); doc.setTextColor(185, 216, 199);
   doc.text(BRAND + '  |  Diisi ' + clean(tgl), M, 22);
   y = 40;
@@ -282,13 +286,13 @@ function makePdf(data) {
   var n = doc.getNumberOfPages();
   for (var i = 1; i <= n; i++) {
     doc.setPage(i); doc.setFontSize(8); doc.setTextColor(140);
-    doc.text(BRAND + ' - Jasa Excel Custom', M, 291); doc.text('Hal ' + i + ' / ' + n, W - M, 291, { align: 'right' });
+    doc.text(BRAND + ' - Jasa Excel & Google Sheets Custom', M, 291); doc.text('Hal ' + i + ' / ' + n, W - M, 291, { align: 'right' });
   }
   return doc.output('blob');
 }
 
 function summary(data) {
-  var t = '*Brief Excel Custom*\n';
+  var t = '*Brief Excel / Google Sheets Custom*\n';
   data.forEach(function (sec) {
     var rows = sec[1].filter(function (it) { return it[1]; });
     if (!rows.length) return;
