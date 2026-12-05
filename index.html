@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Form Kebutuhan Excel · Dashforgelab</title>
+<meta name="description" content="Isi form singkat ini supaya Excel custom Anda sesuai kebutuhan.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--g:#0d3b26;--g2:#1a8f55;--m:#5fe39a;--y:#f5c542;--bd:#d5e2da;--tx:#12261b;--mut:#5b6f63}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#eef4f0;color:var(--tx);line-height:1.45;font-size:16px}
+header{background:var(--g);color:#fff;padding:28px 20px 56px}
+.wrap{max-width:640px;margin:0 auto}
+.brand{font-weight:800;font-size:17px;display:flex;align-items:center;gap:9px}
+.brand i{width:14px;height:14px;background:var(--m);border-radius:4px;display:inline-block}
+h1{font-size:30px;line-height:1.1;margin-top:18px;letter-spacing:-.5px}
+h1 span{color:var(--m)}
+header p{color:#b9d8c7;margin-top:10px;font-size:15px}
+main{padding:0 14px 60px;margin-top:-36px}
+.bar{position:sticky;top:0;z-index:5;background:#eef4f0;padding:8px 0}
+.bar div{height:6px;background:#d5e2da;border-radius:6px;overflow:hidden}
+.bar b{display:block;height:100%;width:0;background:var(--g2);transition:width .2s}
+section{background:#fff;border-radius:16px;padding:20px 18px;margin-bottom:14px;box-shadow:0 1px 3px rgba(13,59,38,.08)}
+h2{font-size:13px;letter-spacing:2px;color:var(--g2);margin-bottom:14px}
+.q{margin-bottom:18px}.q:last-child{margin-bottom:0}
+label.t{display:block;font-weight:600;margin-bottom:6px}
+.h{font-size:13.5px;color:var(--mut);margin:-2px 0 7px}
+input[type=text],input[type=tel],input[type=date],textarea,select{width:100%;font:inherit;padding:11px 12px;border:1.5px solid var(--bd);border-radius:10px;background:#fff;color:inherit}
+textarea{min-height:76px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--g2);box-shadow:0 0 0 3px rgba(26,143,85,.15)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative;cursor:pointer}
+.chips input{position:absolute;opacity:0;inset:0}
+.chips span{display:block;padding:8px 13px;border:1.5px solid var(--bd);border-radius:20px;font-size:14.5px;user-select:none}
+.chips input:checked+span{background:var(--g2);border-color:var(--g2);color:#fff;font-weight:600}
+.chips input:focus-visible+span{box-shadow:0 0 0 3px rgba(26,143,85,.3)}
+.req{color:#c0392b}
+.err{border-color:#c0392b!important}
+button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:15px 18px;width:100%;cursor:pointer}
+.pri{background:var(--g2);color:#fff;font-size:17px}
+.sec{background:#fff;color:var(--g);border:1.5px solid var(--bd);margin-top:10px}
+.note{font-size:13.5px;color:var(--mut);text-align:center;margin-top:12px}
+#done{display:none}
+#done section{text-align:center}
+#done h3{font-size:22px;margin-bottom:8px}
+#done ol{text-align:left;margin:14px 0 18px 20px;font-size:15px}
+#done li{margin:5px 0}
+.ok{width:56px;height:56px;border-radius:50%;background:var(--m);margin:0 auto 14px;position:relative}
+.ok:after{content:"";position:absolute;left:21px;top:12px;width:12px;height:24px;border:solid var(--g);border-width:0 5px 5px 0;transform:rotate(45deg)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand"><i></i>Dashforgelab</div>
+  <h1>Form Kebutuhan <span>Excel Custom</span></h1>
+  <p>Isi singkat saja, sekitar 3 menit. Yang tidak tahu boleh dikosongkan.</p>
+</div></header>
+
+<main><div class="wrap">
+<form id="f" novalidate>
+<div class="bar"><div><b id="pb"></b></div></div>
+
+<section data-s="Data Diri">
+  <h2>DATA DIRI</h2>
+  <div class="q"><label class="t" for="nama">Nama Anda <span class="req">*</span></label><input type="text" id="nama" name="Nama" required autocomplete="name"></div>
+  <div class="q"><label class="t" for="wa">Nomor WhatsApp <span class="req">*</span></label><input type="tel" id="wa" name="Nomor WhatsApp" required inputmode="tel" placeholder="08xxxxxxxxxx" autocomplete="tel"></div>
+</section>
+
+<section data-s="Tentang Usaha">
+  <h2>TENTANG USAHA</h2>
+  <div class="q"><label class="t" for="usaha">Nama / bidang usaha</label><input type="text" id="usaha" name="Nama / bidang usaha" placeholder="contoh: Toko bangunan, katering, bengkel"></div>
+  <div class="q"><label class="t">Excel ini untuk apa? <span class="req">*</span></label><div class="h">Boleh pilih lebih dari satu.</div>
+    <div class="chips" data-name="Excel untuk" data-req>
+      <label><input type="checkbox" value="Invoice / kwitansi"><span>Invoice / kwitansi</span></label>
+      <label><input type="checkbox" value="Stok barang"><span>Stok barang</span></label>
+      <label><input type="checkbox" value="Laporan penjualan"><span>Laporan penjualan</span></label>
+      <label><input type="checkbox" value="Kas / pembukuan"><span>Kas / pembukuan</span></label>
+      <label><input type="checkbox" value="Absensi"><span>Absensi</span></label>
+      <label><input type="checkbox" value="Gaji karyawan"><span>Gaji karyawan</span></label>
+      <label><input type="checkbox" value="Biaya proyek"><span>Biaya proyek</span></label>
+      <label><input type="checkbox" value="Pajak"><span>Pajak</span></label>
+      <label><input type="checkbox" value="Dashboard / KPI"><span>Dashboard / KPI</span></label>
+      <label><input type="checkbox" value="Lainnya"><span>Lainnya</span></label>
+    </div></div>
+  <div class="q"><label class="t" for="masalah">Apa yang ingin dipermudah?</label><div class="h">Ceritakan masalah yang sekarang dialami.</div><textarea id="masalah" name="Yang ingin dipermudah" placeholder="contoh: rekap penjualan tiap bulan masih dihitung manual"></textarea></div>
+</section>
+
+<section data-s="Data">
+  <h2>DATA</h2>
+  <div class="q"><label class="t" for="data">Data apa saja yang dicatat?</label><textarea id="data" name="Data yang dicatat" placeholder="contoh: tanggal, nama pelanggan, barang, jumlah, harga"></textarea></div>
+  <div class="q"><label class="t">Sudah ada file atau catatan yang dipakai sekarang?</label>
+    <div class="chips" data-name="File/catatan saat ini">
+      <label><input type="radio" name="r_file" value="Ada, file Excel"><span>Ada, file Excel</span></label>
+      <label><input type="radio" name="r_file" value="Ada, catatan kertas/buku"><span>Ada, di kertas/buku</span></label>
+      <label><input type="radio" name="r_file" value="Belum ada"><span>Belum ada</span></label>
+    </div><div class="h" style="margin-top:7px">Kalau ada, kirim file atau fotonya lewat WhatsApp setelah form ini.</div></div>
+  <div class="q"><label class="t" for="jml">Kira-kira berapa data yang masuk?</label><input type="text" id="jml" name="Jumlah data" placeholder="contoh: 20 transaksi per hari"></div>
+</section>
+
+<section data-s="Hasil yang Diinginkan">
+  <h2>HASIL YANG DIINGINKAN</h2>
+  <div class="q"><label class="t" for="angka">Angka atau laporan apa yang ingin langsung terlihat?</label><textarea id="angka" name="Angka/laporan yang ingin terlihat" placeholder="contoh: total penjualan per bulan, stok menipis, piutang belum lunas"></textarea></div>
+  <div class="q"><label class="t">Perlu grafik?</label>
+    <div class="chips" data-name="Perlu grafik">
+      <label><input type="radio" name="r_grafik" value="Ya"><span>Ya</span></label>
+      <label><input type="radio" name="r_grafik" value="Tidak"><span>Tidak</span></label>
+      <label><input type="radio" name="r_grafik" value="Terserah"><span>Terserah</span></label>
+    </div></div>
+  <div class="q"><label class="t" for="grafik">Grafik tentang apa?</label><input type="text" id="grafik" name="Grafik tentang" placeholder="contoh: penjualan per bulan, produk terlaris"></div>
+  <div class="q"><label class="t">Laporan dilihat per apa?</label>
+    <div class="chips" data-name="Periode laporan">
+      <label><input type="checkbox" value="Harian"><span>Harian</span></label>
+      <label><input type="checkbox" value="Mingguan"><span>Mingguan</span></label>
+      <label><input type="checkbox" value="Bulanan"><span>Bulanan</span></label>
+      <label><input type="checkbox" value="Tahunan"><span>Tahunan</span></label>
+    </div></div>
+  <div class="q"><label class="t">Perlu dicetak atau disimpan PDF?</label>
+    <div class="chips" data-name="Cetak / PDF">
+      <label><input type="checkbox" value="Dicetak"><span>Dicetak</span></label>
+      <label><input type="checkbox" value="Disimpan PDF"><span>Disimpan PDF</span></label>
+      <label><input type="checkbox" value="Tidak perlu"><span>Tidak perlu</span></label>
+    </div></div>
+  <div class="q"><label class="t" for="kertas">Ukuran kertas</label>
+    <select id="kertas" name="Ukuran kertas"><option value="">Pilih…</option><option>A4</option><option>A5</option><option>F4 / Folio</option><option>Struk kecil</option><option>Tidak tahu</option></select></div>
+</section>
+
+<section data-s="Tampilan">
+  <h2>TAMPILAN</h2>
+  <div class="q"><label class="t">Ada logo dan warna usaha?</label>
+    <div class="chips" data-name="Logo & warna usaha">
+      <label><input type="radio" name="r_logo" value="Ada"><span>Ada</span></label>
+      <label><input type="radio" name="r_logo" value="Tidak ada"><span>Tidak ada</span></label>
+    </div><div class="h" style="margin-top:7px">Kalau ada, kirim logonya lewat WhatsApp setelah form ini.</div></div>
+  <div class="q"><label class="t" for="warna">Warna yang disuka</label><input type="text" id="warna" name="Warna yang disuka" placeholder="contoh: biru tua dan putih"></div>
+</section>
+
+<section data-s="Pemakaian">
+  <h2>PEMAKAIAN</h2>
+  <div class="q"><label class="t">Dibuka di mana?</label>
+    <div class="chips" data-name="Dibuka di">
+      <label><input type="checkbox" value="Laptop / PC"><span>Laptop / PC</span></label>
+      <label><input type="checkbox" value="HP"><span>HP</span></label>
+      <label><input type="checkbox" value="Tablet"><span>Tablet</span></label>
+    </div></div>
+  <div class="q"><label class="t" for="versi">Aplikasi yang dipakai</label>
+    <select id="versi" name="Aplikasi"><option value="">Pilih…</option><option>Excel 365 / 2021 ke atas</option><option>Excel 2016 / 2019</option><option>Excel 2013 atau lebih lama</option><option>Google Sheets</option><option>WPS Office</option><option>Tidak tahu</option></select></div>
+  <div class="q"><label class="t" for="orang">Berapa orang yang mengisi?</label><input type="text" id="orang" name="Jumlah pengisi" inputmode="numeric" placeholder="contoh: 2 orang"></div>
+</section>
+
+<section data-s="Lain-lain">
+  <h2>LAIN-LAIN</h2>
+  <div class="q"><label class="t" for="tgl">Kapan harus jadi?</label><input type="date" id="tgl" name="Tenggat"></div>
+  <div class="q"><label class="t" for="budget">Kisaran budget</label>
+    <select id="budget" name="Budget"><option value="">Pilih…</option><option>Di bawah Rp300 ribu</option><option>Rp300–600 ribu</option><option>Rp600 ribu–1,5 juta</option><option>Di atas Rp1,5 juta</option><option>Belum tahu</option></select></div>
+  <div class="q"><label class="t" for="cat">Catatan tambahan</label><textarea id="cat" name="Catatan tambahan"></textarea></div>
+</section>
+
+<button class="pri" type="submit">Selesai, buat PDF</button>
+<p class="note" id="msg">Jawaban hanya tersimpan di perangkat Anda sampai Anda mengirimnya.</p>
+</form>
+
+<div id="done">
+  <section>
+    <div class="ok"></div>
+    <h3>PDF sudah jadi</h3>
+    <p id="doneTxt"></p>
+    <ol id="steps"></ol>
+    <button class="pri" id="bShare" type="button">Kirim PDF lewat WhatsApp</button>
+    <button class="sec" id="bDl" type="button">Unduh PDF</button>
+    <button class="sec" id="bChat" type="button">Buka chat WhatsApp Dashforgelab</button>
+    <button class="sec" id="bEdit" type="button">Ubah jawaban</button>
+  </section>
+</div>
+</div></main>
+
+<script src="jspdf.umd.min.js"></script>
+<script>
+// Nomor WhatsApp tujuan, format internasional tanpa + (contoh: 6281234567890).
+var WA_NUMBER = "";
+var BRAND = "Dashforgelab";
+
+var f = document.getElementById('f'), KEY = 'dfl_brief_v1', pdfFile = null, pdfUrl = null;
+
+function collect() {
+  var out = [];
+  f.querySelectorAll('section').forEach(function (sec) {
+    var items = [];
+    sec.querySelectorAll('.q').forEach(function (q) {
+      var chips = q.querySelector('.chips');
+      if (chips) {
+        var v = [].map.call(chips.querySelectorAll('input:checked'), function (i) { return i.value; });
+        items.push([chips.dataset.name, v.join(', ')]);
+      } else {
+        var el = q.querySelector('input,textarea,select');
+        var val = el.value.trim();
+        if (el.type === 'date' && val) { var p = val.split('-'); val = p[2] + '/' + p[1] + '/' + p[0]; }
+        items.push([el.name, val]);
+      }
+    });
+    out.push([sec.dataset.s, items]);
+  });
+  return out;
+}
+
+function save() {
+  try {
+    var d = {};
+    f.querySelectorAll('input,textarea,select').forEach(function (el, i) {
+      d[i] = (el.type === 'checkbox' || el.type === 'radio') ? el.checked : el.value;
+    });
+    localStorage.setItem(KEY, JSON.stringify(d));
+  } catch (e) {}
+  progress();
+}
+function load() {
+  try {
+    var d = JSON.parse(localStorage.getItem(KEY) || '{}');
+    f.querySelectorAll('input,textarea,select').forEach(function (el, i) {
+      if (!(i in d)) return;
+      if (el.type === 'checkbox' || el.type === 'radio') el.checked = d[i]; else el.value = d[i];
+    });
+  } catch (e) {}
+}
+function progress() {
+  var all = 0, filled = 0;
+  collect().forEach(function (s) { s[1].forEach(function (it) { all++; if (it[1]) filled++; }); });
+  document.getElementById('pb').style.width = Math.round(filled / all * 100) + '%';
+}
+
+function validate() {
+  var first = null, msg = document.getElementById('msg');
+  msg.textContent = 'Jawaban hanya tersimpan di perangkat Anda sampai Anda mengirimnya.'; msg.style.color = '';
+  f.querySelectorAll('.err').forEach(function (e) { e.classList.remove('err'); });
+  f.querySelectorAll('[required]').forEach(function (el) {
+    if (!el.value.trim()) { el.classList.add('err'); first = first || el; }
+  });
+  f.querySelectorAll('.chips[data-req]').forEach(function (c) {
+    if (!c.querySelector('input:checked')) { first = first || c; c.querySelectorAll('span').forEach(function (s) { s.classList.add('err'); }); }
+  });
+  if (first) {
+    first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    document.getElementById('msg').textContent = 'Mohon isi bagian yang bertanda merah dulu.';
+    document.getElementById('msg').style.color = '#c0392b';
+  }
+  return !first;
+}
+
+// Font bawaan PDF hanya mendukung huruf Latin, jadi karakter lain dibuang.
+function clean(s) {
+  return String(s).replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, '-').replace(/…/g, '...').replace(/[^\x09\x0A\x20-\x7E\xA0-\xFF]/g, '');
+}
+
+function makePdf(data) {
+  var doc = new jspdf.jsPDF({ unit: 'mm', format: 'a4' });
+  var W = 210, M = 16, y = 0, maxW = W - 2 * M;
+  var now = new Date(), tgl = now.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+  doc.setFillColor(13, 59, 38); doc.rect(0, 0, W, 30, 'F');
+  doc.setTextColor(255); doc.setFont('helvetica', 'bold'); doc.setFontSize(17);
+  doc.text('Brief Kebutuhan Excel Custom', M, 14);
+  doc.setFont('helvetica', 'normal'); doc.setFontSize(10); doc.setTextColor(185, 216, 199);
+  doc.text(BRAND + '  |  Diisi ' + clean(tgl), M, 22);
+  y = 40;
+  function need(h) { if (y + h > 282) { doc.addPage(); y = 18; } }
+  data.forEach(function (sec) {
+    need(18);
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(10.5); doc.setTextColor(26, 143, 85);
+    doc.text(clean(sec[0]).toUpperCase(), M, y);
+    doc.setDrawColor(213, 226, 218); doc.setLineWidth(0.3); doc.line(M, y + 2, W - M, y + 2);
+    y += 9;
+    sec[1].forEach(function (it) {
+      var ans = clean(it[1]) || '-';
+      var lines = doc.setFont('helvetica', 'normal').setFontSize(11).splitTextToSize(ans, maxW);
+      need(6 + lines.length * 5.2 + 3);
+      doc.setFontSize(8.5); doc.setTextColor(91, 111, 99); doc.text(clean(it[0]), M, y);
+      y += 5;
+      doc.setFontSize(11); doc.setTextColor(18, 38, 27);
+      lines.forEach(function (l) { need(5.2); doc.text(l, M, y); y += 5.2; });
+      y += 3;
+    });
+    y += 3;
+  });
+  var n = doc.getNumberOfPages();
+  for (var i = 1; i <= n; i++) {
+    doc.setPage(i); doc.setFontSize(8); doc.setTextColor(140);
+    doc.text(BRAND + ' - Jasa Excel Custom', M, 291); doc.text('Hal ' + i + ' / ' + n, W - M, 291, { align: 'right' });
+  }
+  return doc.output('blob');
+}
+
+function summary(data) {
+  var t = '*Brief Excel Custom*\n';
+  data.forEach(function (sec) {
+    var rows = sec[1].filter(function (it) { return it[1]; });
+    if (!rows.length) return;
+    t += '\n*' + sec[0] + '*\n';
+    rows.forEach(function (it) { t += '- ' + it[0] + ': ' + it[1] + '\n'; });
+  });
+  return t;
+}
+function waLink(text) {
+  return 'https://wa.me/' + WA_NUMBER.replace(/\D/g, '') + '?text=' + encodeURIComponent(text);
+}
+function download() {
+  var a = document.createElement('a'); a.href = pdfUrl; a.download = pdfFile.name;
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+f.addEventListener('input', save);
+f.addEventListener('change', function (e) {
+  var c = e.target.closest('.chips'); if (c) c.querySelectorAll('.err').forEach(function (s) { s.classList.remove('err'); });
+  e.target.classList.remove('err'); save();
+});
+
+f.addEventListener('submit', function (e) {
+  e.preventDefault();
+  if (!validate()) return;
+  var data = collect(), blob;
+  try { blob = makePdf(data); } catch (err) {
+    document.getElementById('msg').textContent = 'PDF gagal dibuat. Coba muat ulang halaman, lalu tekan Selesai lagi.';
+    document.getElementById('msg').style.color = '#c0392b'; return;
+  }
+  var nama = clean(f.nama.value).replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'Customer';
+  pdfFile = new File([blob], 'Brief-Excel-' + nama + '.pdf', { type: 'application/pdf' });
+  if (pdfUrl) URL.revokeObjectURL(pdfUrl);
+  pdfUrl = URL.createObjectURL(blob);
+
+  var canShare = !!(navigator.canShare && navigator.canShare({ files: [pdfFile] }));
+  var steps = document.getElementById('steps'), bShare = document.getElementById('bShare');
+  var tujuan = WA_NUMBER ? BRAND + ' (+' + WA_NUMBER.replace(/\D/g, '') + ')' : BRAND;
+  if (canShare) {
+    bShare.style.display = '';
+    document.getElementById('doneTxt').textContent = 'Tinggal satu langkah: kirim PDF-nya ke ' + BRAND + '.';
+    steps.innerHTML = '<li>Tekan <b>Kirim PDF lewat WhatsApp</b>.</li><li>Pilih <b>WhatsApp</b>.</li><li>Pilih kontak <b>' + tujuan + '</b>, lalu kirim.</li>';
+  } else {
+    bShare.style.display = 'none';
+    document.getElementById('bDl').className = 'pri';
+    document.getElementById('doneTxt').textContent = 'Unduh PDF-nya, lalu kirim ke ' + BRAND + ' lewat WhatsApp.';
+    steps.innerHTML = '<li>Tekan <b>Unduh PDF</b>.</li><li>Tekan <b>Buka chat WhatsApp</b>. Ringkasan jawaban sudah terisi otomatis.</li><li>Lampirkan PDF yang tadi diunduh, lalu kirim.</li>';
+  }
+  bShare.onclick = function () {
+    navigator.share({ files: [pdfFile], title: 'Brief Excel Custom', text: 'Brief Excel dari ' + f.nama.value.trim() }).catch(function () {});
+  };
+  document.getElementById('bDl').onclick = download;
+  document.getElementById('bChat').onclick = function () { window.open(waLink(summary(data)), '_blank'); };
+  f.style.display = 'none'; document.getElementById('done').style.display = 'block';
+  window.scrollTo(0, 0);
+});
+document.getElementById('bEdit').onclick = function () {
+  document.getElementById('done').style.display = 'none'; f.style.display = ''; window.scrollTo(0, 0);
+};
+
+load(); progress();
+</script>
+</body>
+</html>
